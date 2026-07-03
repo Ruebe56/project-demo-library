@@ -1,9 +1,9 @@
 <?php
 session_start();
 
-$dbservername = "localhost";
-$dbusername   = "root";
-$dbpassword   = "";
+$dbservername = getenv('DB_HOST') ?: "localhost";
+$dbusername   = getenv('DB_USER') ?: "root";
+$dbpassword   = getenv('DB_PASS') ?: "";
 
 $conn = mysqli_connect($dbservername, $dbusername, $dbpassword, "lms");
 
